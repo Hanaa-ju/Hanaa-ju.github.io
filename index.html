@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanaa Aljunaidi | IT Support & Junior Front-End Developer</title>
+<meta name="description" content="Portfolio of Hanaa Aljunaidi: IT Support, Computer Networks, and Junior Front-End Developer based in Riyadh.">
+<style>
+  :root{
+    --bg:#070716; --bg2:#0d0d25; --card:rgba(255,255,255,.04); --line:rgba(167,139,250,.25);
+    --lav:#a78bfa; --purple:#7c3aed; --cyan:#22d3ee; --pink:#f472b6; --green:#10b981;
+    --text:#f3f2ff; --muted:#a3a3c2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter","Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);line-height:1.6;
+    background:
+      radial-gradient(900px 500px at 85% -5%,rgba(124,58,237,.35),transparent 60%),
+      radial-gradient(700px 500px at 0% 40%,rgba(34,211,238,.12),transparent 60%),
+      radial-gradient(800px 600px at 100% 85%,rgba(124,58,237,.25),transparent 60%),var(--bg);
+    background-attachment:fixed}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:auto;padding:0 24px}
+  .grad{background:linear-gradient(90deg,var(--cyan),var(--lav),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,7,22,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:28px;height:62px}
+  .logo{font-weight:800;font-size:21px;letter-spacing:-.5px}
+  .nav nav{display:flex;gap:26px;flex:1;justify-content:center}
+  .nav nav a{color:var(--muted);font-size:15px;font-weight:500;transition:.2s}
+  .nav nav a:hover{color:#fff}
+  .btn{display:inline-block;padding:11px 24px;border-radius:12px;font-weight:600;font-size:14px;border:1px solid var(--line);
+    background:var(--card);color:#fff;cursor:pointer;transition:.25s}
+  .btn:hover{border-color:var(--lav);transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(135deg,var(--purple),var(--lav));border:0;box-shadow:0 8px 30px rgba(124,58,237,.45)}
+
+  .hero{padding:90px 0 60px}
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+  .eyebrow{letter-spacing:6px;font-size:13px;color:var(--cyan);font-weight:600}
+  .hero h1{font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-3px;margin:14px 0 18px}
+  .role{font-size:19px;font-weight:600;color:var(--lav);margin-bottom:12px}
+  .hero p{color:var(--muted);font-size:18px;max-width:540px}
+  .actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .photo-box{position:relative;justify-self:center}
+  .photo-box::before{content:"";position:absolute;inset:-18px;border-radius:34px;
+    background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));filter:blur(40px);opacity:.45}
+  .photo-box img{position:relative;width:min(340px,80vw);aspect-ratio:4/5;object-fit:cover;border-radius:28px;
+    border:1px solid var(--line);background:var(--bg2);display:block}
+  .chip{position:absolute;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:600;
+    background:rgba(13,13,37,.85);backdrop-filter:blur(10px);border:1px solid var(--line)}
+  .chip.a{left:-40px;bottom:50px;color:var(--green)}
+  .chip.b{right:-30px;top:40px;color:var(--cyan)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+  .stat{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+  .stat:first-child{background:linear-gradient(135deg,#0891b2,#7c3aed);border:0}
+  .stat small{color:var(--muted);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+  .stat:first-child small{color:#e0f7ff}
+  .stat b{display:block;font-size:24px;margin-top:4px}
+
+  section{padding:90px 0;position:relative}
+  .sec-head{position:relative;text-align:right;margin-bottom:46px}
+  .sec-head::before{content:attr(data-bg);position:absolute;right:0;top:-34px;font-size:clamp(50px,11vw,130px);font-weight:900;
+    letter-spacing:-4px;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.22);white-space:nowrap;pointer-events:none;line-height:1}
+  .sec-head small{position:relative;display:block;letter-spacing:6px;color:var(--muted);font-size:12px;text-transform:uppercase}
+  .sec-head h2{position:relative;font-size:clamp(30px,4.5vw,46px);letter-spacing:-1.5px}
+
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+  .about-grid p{color:var(--muted);font-size:18px;margin-bottom:14px}
+  .features{position:relative;padding-left:34px}
+  .features::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .feat{position:relative;margin-bottom:26px}
+  .feat i{position:absolute;left:-34px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);
+    border:1px solid var(--cyan);color:var(--cyan);font-style:normal;font-size:10px;display:grid;place-items:center;font-weight:700}
+  .feat b{display:block;font-size:19px}
+  .feat span{color:var(--muted)}
+
+  .glass{padding:26px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:.3s;backdrop-filter:blur(8px)}
+  .glass:hover{border-color:var(--lav);box-shadow:0 0 40px rgba(124,58,237,.25);transform:translateY(-4px)}
+  .glass .ico{font-size:30px;margin-bottom:10px}
+  .glass h4{font-size:19px;margin-bottom:12px}
+  .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;background:rgba(124,58,237,.2);border:1px solid var(--line);color:#e4dcff}
+
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .proj{border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:.3s}
+  .proj:hover{border-color:var(--lav);transform:translateY(-6px);box-shadow:0 20px 60px rgba(124,58,237,.3)}
+  .thumb{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden;
+    background:linear-gradient(135deg,var(--purple),#0891b2 75%,var(--bg2))}
+  .thumb .big{font-size:80px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:rgba(7,7,22,.75);color:var(--cyan);z-index:2}
+  .info{padding:24px 26px 28px}
+  .info h3{font-size:22px;margin-bottom:6px}
+  .info p{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .links{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .links .btn{padding:9px 18px}
+
+  .contact{text-align:center;padding:60px 30px;border-radius:30px;border:1px solid var(--line);
+    background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(34,211,238,.1))}
+  .contact h2{font-size:clamp(30px,5vw,52px);letter-spacing:-2px;margin-bottom:12px}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+  .contact .btn{margin:4px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:40px 0}
+
+  .side{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:40}
+  .side a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(13,13,37,.85);
+    border:1px solid var(--line);backdrop-filter:blur(8px);font-size:18px;transition:.2s}
+  .side a:hover{border-color:var(--lav);transform:scale(1.1)}
+  .side a.like{background:var(--purple);border:0}
+
+  @media(max-width:950px){
+    .hero-grid,.about-grid,.projects{grid-template-columns:1fr}
+    .cards4{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav nav,.side{display:none}
+    .sec-head{text-align:left}.sec-head::before{left:0;right:auto}
+  }
+  @media(max-width:620px){.cards4{grid-template-columns:1fr}.chip{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo grad" href="#home">Hanaa.</a>
+    <nav>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+      <a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="#contact">Hire Me</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="wrap hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">PORTFOLIO 2026</div>
+      <h1>Hanaa<br><span class="grad">Aljunaidi</span></h1>
+      <div class="role">IT Support | Computer Networks | Junior Front-End Developer</div>
+      <p>I hold a Diploma in Computer Networks, with skills in technical support, networking, and e-learning platforms. I am building my front-end skills through hands-on projects.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/Hanaa-ju" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="photo-box">
+      <img src="photo.jpg" alt="Hanaa Aljunaidi">
+      <span class="chip a">● Open to opportunities</span>
+      <span class="chip b">📍 Riyadh, Saudi Arabia</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Live Projects</small><b>2</b></div>
+    <div class="stat"><small>Education</small><b>Diploma</b></div>
+    <div class="stat"><small>Skill Areas</small><b>4</b></div>
+    <div class="stat"><small>Location</small><b>Riyadh</b></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head" data-bg="ABOUT"><small>Introduction</small><h2>About <span class="grad">Me</span></h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I started in IT support and computer networks, and I enjoy helping people solve technical problems. Today I am growing into front-end development, turning ideas into responsive web apps with HTML, CSS, and JavaScript.</p>
+        <p>I learn by building, and every project here is a step toward becoming a stronger developer.</p>
+      </div>
+      <div class="features">
+        <div class="feat"><i>01</i><b>Education</b><span>Diploma in Computer Networks</span></div>
+        <div class="feat"><i>02</i><b>Background</b><span>Technical support, networking, and Moodle / e-learning support</span></div>
+        <div class="feat"><i>03</i><b>Currently Learning</b><span>JavaScript, front-end development, Git and GitHub</span></div>
+        <div class="feat"><i>04</i><b>Location</b><span>Riyadh, Saudi Arabia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head" data-bg="SKILLS"><small>Capabilities</small><h2>Skills &amp; <span class="grad">Tools</span></h2></div>
+    <div class="cards4">
+      <div class="glass"><div class="ico">🛠️</div><h4>IT Support</h4>
+        <div class="tags"><span>Technical Support</span><span>Troubleshooting</span></div></div>
+      <div class="glass"><div class="ico">🌐</div><h4>Networking</h4>
+        <div class="tags"><span>TCP/IP</span><span>Routing &amp; Switching</span><span>Network Troubleshooting</span><span>CCNA Fundamentals</span><span>IPsec VPN Fundamentals</span></div></div>
+      <div class="glass"><div class="ico">🎓</div><h4>E-Learning</h4>
+        <div class="tags"><span>Moodle Support</span><span>LMS Platforms</span></div></div>
+      <div class="glass"><div class="ico">💻</div><h4>Front-End</h4>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git &amp; GitHub</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head" data-bg="PROJECTS"><small>Selected Work</small><h2>Featured <span class="grad">Projects</span></h2></div>
+    <div class="projects">
+
+      <article class="proj">
+        <div class="thumb"><span class="badge">JavaScript</span><span class="big">✅</span>
+          <img src="todo.jpg" alt="To-Do List App" onerror="this.remove()"></div>
+        <div class="info">
+          <h3>To-Do List App</h3>
+          <p>My first JavaScript project: a simple web app for adding tasks, marking them as done, deleting them, and tracking how many remain. Tasks are saved in the browser with localStorage, so they are still there after a refresh.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>DOM</span><span>localStorage</span></div>
+          <div class="links">
+            <a class="btn primary" href="https://hanaa-ju.github.io/-todo-list-app/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn" href="https://github.com/Hanaa-ju/-todo-list-app" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="thumb"><span class="badge">JavaScript</span><span class="big">⛅</span>
+          <img src="weather.jpg" alt="Weather Dashboard" onerror="this.remove()"></div>
+        <div class="info">
+          <h3>Weather Dashboard</h3>
+          <p>A responsive weather web app. Search any city to see current weather, today's highlights, an hourly forecast, and a 7-day forecast, with friendly loading and error messages.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Fetch API</span><span>async/await</span><span>Open-Meteo API</span></div>
+          <div class="links">
+            <a class="btn primary" href="https://hanaa-ju.github.io/weather-dashboard/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn" href="https://github.com/Hanaa-ju/weather-dashboard" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let's work <span class="grad">together</span></h2>
+      <p>Looking for IT support, networking, or a junior front-end developer? I would love to hear from you.</p>
+      <a class="btn primary" href="mailto:h2.junaidi94@gmail.com">Email Me</a>
+      <a class="btn" href="https://www.linkedin.com/in/hanaa-awad-632a12429" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Hanaa-ju" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Hanaa Aljunaidi. All Rights Reserved.</footer>
+
+<div class="side">
+  <a href="mailto:h2.junaidi94@gmail.com" title="Email">✉</a>
+  <a href="#skills" title="Skills">🛠</a>
+  <a href="#projects" title="Projects">📁</a>
+  <a href="https://github.com/Hanaa-ju" target="_blank" rel="noopener" class="like" title="GitHub">⌂</a>
+</div>
+
+</body>
+</html>
